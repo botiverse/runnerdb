@@ -67,6 +67,7 @@ CI runs the same command. It validates against the schemas and also checks that:
 - `price_usd_per_minute == base_rate_usd × multiplier` for multiplier-billed providers
 - runners of `billing.unit: "flat"` providers have a `flat_fee` and `price_usd_per_minute` 0 (and `flat_fee` appears nowhere else)
 - `verified_as_of` is a real date and not in the future
+- a runner's `plans` name plans of its provider's `billing.start_quotas`
 - `source_url` and `specs_url` are absolute https URLs, and `specs_url` (if set) differs from `source_url`
 
 By contributing you agree that data changes are released under CC0-1.0 and code changes under MIT.

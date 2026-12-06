@@ -54,7 +54,7 @@ site/                        # the web page: Vite + React + Tailwind, shadcn/ui 
 | `billing.rounding` | yes | `per_job_ceil` (each job rounded up to a whole unit), `per_second`, `none`, `unknown` |
 | `billing.base_rate_usd` | no | For multiplier-based billing: USD per billing minute at 1x. Every runner must then set `multiplier`, and `price_usd_per_minute` must equal `base_rate_usd × multiplier` (the build checks this). |
 | `billing.extra_start_usd` | no | Fee in USD per job or machine start beyond a plan's included start quota, when applicable. |
-| `billing.start_quotas` | no | Per-plan start rate limits and included start quotas (`{ <plan>: { per_minute, per_hour, per_day, max_per_day?, max_concurrent?, monthly_fee_usd?, credit_included_usd? } }`). |
+| `billing.start_quotas` | no | Per-plan start rate limits and included start quotas (`{ <plan>: { per_minute, per_hour, per_day, max_per_day?, max_concurrent?, monthly_fee_usd?, credit_included_usd?, extra_starts? } }`). `extra_starts: false` says the plan cannot buy starts beyond `per_hour` and `per_day` (they are hard limits there); absent, it can, at `extra_start_usd`. |
 | `billing.notes` | no | Free text |
 | `public_repo_policy` | yes | `standard_runners_free`, `billed`, `not_applicable` |
 | `free_tier` | no | `{ notes, minutes_per_month? }`. Informational only; never applied to prices. |
@@ -77,6 +77,7 @@ site/                        # the web page: Vite + React + Tailwind, shadcn/ui 
 | `flat_fee` | with `billing.unit: "flat"` | `{ summary, amount_usd?, period?, notes? }`: `summary` is short display text (e.g. `$150/mo per concurrent job`); `amount_usd` is the fee per `period` (`month` or `year`) when one fixed amount applies. Required for, and only allowed on, flat-billed providers. |
 | `multiplier` | no | Billing-minute multiplier (required when the provider sets `base_rate_usd`) |
 | `public_repo_free` | yes | `true` if jobs from public repositories are not billed |
+| `plans` | no | IDs of the provider's `billing.start_quotas` plans that offer this runner (e.g. `["builder", "team"]`). Absent: every plan. The build checks each is a plan of the provider |
 | `scheduling_discounts` | no | Price factors for optional modes, e.g. `{"flex": 0.6}` = 60% of list price |
 | `source_url` | yes | https URL that backs the price |
 | `specs_url` | no | https URL of the official spec page that backs `vcpu`, `memory_gb`, `disk_gb` and `gpu`, when that is a different page from `source_url` (e.g. GitHub's runner reference vs. its pricing reference). If omitted, `source_url` backs the specs too |

@@ -14,6 +14,7 @@ type ApiRunner = {
   flat_fee?: { summary: string; amount_usd?: number; period?: 'month' | 'year'; notes?: string }
   multiplier?: number
   public_repo_free: boolean
+  plans?: string[]
   scheduling_discounts?: Record<string, number>
   source_url: string
   specs_url?: string
@@ -29,6 +30,7 @@ type StartQuota = {
   per_hour: number
   per_day: number
   max_per_day?: number | null
+  extra_starts?: boolean
 }
 type ApiProvider = {
   id: string

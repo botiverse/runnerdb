@@ -358,8 +358,9 @@ const FETCHERS = {
   instabox: {
     sourceUrls: ['https://instabox.sh/docs/account/pricing'],
     // InstaBox publishes Markdown versions of its pricing and CI docs:
-    //   pricing.md -> "Unit prices" table (vCPU $/vCPU-hour, Memory $/GiB-hour) + "Sandbox starts" ($0.05 extra start)
-    //   ci.md      -> "Choose a machine size" table (Label | Machine | Price | Plans)
+    //   pricing.md -> "Unit prices" table (vCPU $/vCPU-hour, Memory $/GiB-hour) + "Sandbox starts" ($0.05 extra start,
+    //                 "-" for a plan that buys none: its extra_starts is false)
+    //   ci.md      -> "Choose a machine size" table (Label | Machine | Price | Plans: a runner's `plans`, absent = every plan)
     async fetch() {
       const [pricingMd, ciMd] = await Promise.all([
         get('https://instabox.sh/docs/account/pricing.md', { as: 'markdown' }),
@@ -394,6 +395,8 @@ const FETCHERS = {
                 `instabox pricing.md: ${plan} start quota changed from ${quotas[plan].per_minute}/${quotas[plan].per_hour}/${quotas[plan].per_day} to ${pm}/${ph}/${pd}; update providers/instabox/provider.json by hand`);
               const ex = usd(r[iExtra]);
               if (ex !== undefined) extras.push(ex);
+              need((ex === undefined) === (quotas[plan].extra_starts === false),
+                `instabox pricing.md: ${plan} ${ex === undefined ? 'no longer sells' : 'now sells'} extra starts; update its extra_starts in providers/instabox/provider.json by hand`);
             }
             need(extras.length > 0 && extras.every((v) => sameNumber(v, prov.billing?.extra_start_usd ?? 0.05)),
               `instabox pricing.md: extra start fee changed from $${prov.billing?.extra_start_usd} (${extras.join(', ') || 'none found'}); update providers/instabox/provider.json by hand`);
@@ -405,12 +408,29 @@ const FETCHERS = {
         'instabox pricing.md: vCPU or Memory hourly unit price not found in Unit prices table');
       need(extraStartChecked, 'instabox pricing.md: Sandbox starts table not found');
 
+      const prov = JSON.parse(fs.readFileSync(path.join(PROVIDERS_DIR, 'instabox', 'provider.json'), 'utf8'));
+      const allPlans = Object.keys(prov.billing?.start_quotas ?? {}).sort();
+      const runnerOf = new Map();
+      for (const f of fs.readdirSync(path.join(PROVIDERS_DIR, 'instabox', 'runners'))) {
+        const r = JSON.parse(fs.readFileSync(path.join(PROVIDERS_DIR, 'instabox', 'runners', f), 'utf8'));
+        for (const l of r.labels) runnerOf.set(l, r);
+      }
       const offers = new Map();
       for (const t of mdTables(ciMd)) {
         const [head, ...rows] = t.rows;
         if (!/^label$/i.test(head[0] ?? '') || !/^machine$/i.test(head[1] ?? '') || !/^price$/i.test(head[2] ?? '')) continue;
-        for (const [label, machine, priceCell] of rows) {
+        const iPlans = head.findIndex((c) => /^plans$/i.test(c));
+        for (const row of rows) {
+          const [label, machine, priceCell] = row;
           if (!/^instabox-[a-z0-9-]+$/.test(label)) continue;
+          // The plans that offer it, when the cell names plans (not "Private preview").
+          const named = String(row[iPlans] ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const r = runnerOf.get(label);
+          if (iPlans !== -1 && r && named.length > 0 && named.every((n) => allPlans.includes(n))) {
+            const have = (r.plans ?? allPlans).slice().sort().join(', ');
+            need(have === named.slice().sort().join(', '),
+              `instabox ci.md: ${label} is offered on ${named.join(', ')}, the repo says ${have}; update "plans" in providers/instabox/runners/${r.id}.json by hand`);
+          }
           let price;
           if (/^machine rate$/i.test(priceCell)) {
             const m = /(\d+)\s*vCPU,\s*(\d+)\s*GiB/i.exec(machine);

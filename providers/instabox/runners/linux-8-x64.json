@@ -12,6 +12,11 @@
   "disk_gb": 80,
   "price_usd_per_minute": 0.001133333,
   "public_repo_free": false,
+  "plans": [
+    "pro",
+    "builder",
+    "team"
+  ],
   "source_url": "https://instabox.sh/docs/account/pricing",
   "specs_url": "https://instabox.sh/docs/use-cases/ci",
   "verified_as_of": "2026-12-06",
