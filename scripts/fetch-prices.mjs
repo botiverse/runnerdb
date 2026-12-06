@@ -415,21 +415,30 @@ const FETCHERS = {
         const r = JSON.parse(fs.readFileSync(path.join(PROVIDERS_DIR, 'instabox', 'runners', f), 'utf8'));
         for (const l of r.labels) runnerOf.set(l, r);
       }
+      // A Plans cell is a list of plan ids, or one of these texts, which
+      // name no plan: the runner then has no "plans" (every plan).
+      const PLANS_TEXT = new Set(['private preview']);
       const offers = new Map();
       for (const t of mdTables(ciMd)) {
         const [head, ...rows] = t.rows;
         if (!/^label$/i.test(head[0] ?? '') || !/^machine$/i.test(head[1] ?? '') || !/^price$/i.test(head[2] ?? '')) continue;
         const iPlans = head.findIndex((c) => /^plans$/i.test(c));
+        need(iPlans !== -1, 'instabox ci.md: the machine table has no Plans column; check which plans offer each label by hand');
         for (const row of rows) {
           const [label, machine, priceCell] = row;
           if (!/^instabox-[a-z0-9-]+$/.test(label)) continue;
-          // The plans that offer it, when the cell names plans (not "Private preview").
-          const named = String(row[iPlans] ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
           const r = runnerOf.get(label);
-          if (iPlans !== -1 && r && named.length > 0 && named.every((n) => allPlans.includes(n))) {
+          const cell = String(row[iPlans] ?? '').trim();
+          const named = cell.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const text = PLANS_TEXT.has(cell.toLowerCase());
+          need(text || (named.length > 0 && named.every((n) => allPlans.includes(n))),
+            `instabox ci.md: the Plans cell of ${label} ("${cell}") names neither plans of providers/instabox/provider.json nor a known text; check it by hand`);
+          if (r) {
+            // No "plans" on a runner is every plan.
+            const want = (text ? allPlans : named).slice().sort().join(', ');
             const have = (r.plans ?? allPlans).slice().sort().join(', ');
-            need(have === named.slice().sort().join(', '),
-              `instabox ci.md: ${label} is offered on ${named.join(', ')}, the repo says ${have}; update "plans" in providers/instabox/runners/${r.id}.json by hand`);
+            need(have === want,
+              `instabox ci.md: ${label} is offered on ${text ? cell : named.join(', ')}, the repo says ${have}; update "plans" in providers/instabox/runners/${r.id}.json by hand`);
           }
           let price;
           if (/^machine rate$/i.test(priceCell)) {
