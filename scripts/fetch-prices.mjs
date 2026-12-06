@@ -354,6 +354,80 @@ const FETCHERS = {
     },
     keyFor: (r) => r.id, // runner ids are <platform>-<suffix>, e.g. linux-x64-md, linux-x64-gpu-xl
   },
+
+  instabox: {
+    sourceUrls: ['https://instabox.sh/docs/account/pricing'],
+    // InstaBox publishes Markdown versions of its pricing and CI docs:
+    //   pricing.md -> "Unit prices" table (vCPU $/vCPU-hour, Memory $/GiB-hour) + "Sandbox starts" ($0.05 extra start)
+    //   ci.md      -> "Choose a machine size" table (Label | Machine | Price | Plans)
+    async fetch() {
+      const [pricingMd, ciMd] = await Promise.all([
+        get('https://instabox.sh/docs/account/pricing.md', { as: 'markdown' }),
+        get('https://instabox.sh/docs/use-cases/ci.md', { as: 'markdown' }),
+      ]);
+      let vcpuHour;
+      let memGiBHour;
+      let extraStartChecked = false;
+      for (const t of mdTables(pricingMd)) {
+        const [head, ...rows] = t.rows;
+        if (/^unit prices$/i.test(t.heading) && /resource/i.test(head[0] ?? '') && /price/i.test(head[1] ?? '')) {
+          for (const [res, priceCell, unitCell] of rows) {
+            if (/^vcpu$/i.test(res) && /vcpu-hour/i.test(unitCell ?? '')) vcpuHour = usd(priceCell);
+            if (/^memory$/i.test(res) && /gib-hour/i.test(unitCell ?? '')) memGiBHour = usd(priceCell);
+          }
+        }
+        if (/^sandbox starts$/i.test(t.heading)) {
+          const iMin = head.findIndex((c) => /per minute/i.test(c));
+          const iHour = head.findIndex((c) => /per hour/i.test(c));
+          const iDay = head.findIndex((c) => /per day/i.test(c));
+          const iExtra = head.findIndex((c) => /extra start/i.test(c));
+          if (iExtra !== -1 && iMin !== -1 && iHour !== -1 && iDay !== -1) {
+            const prov = JSON.parse(fs.readFileSync(path.join(PROVIDERS_DIR, 'instabox', 'provider.json'), 'utf8'));
+            const quotas = prov.billing?.start_quotas ?? {};
+            const parseNum = (s) => Number(String(s).replace(/,/g, '').trim());
+            const extras = [];
+            for (const r of rows) {
+              const plan = String(r[0] ?? '').trim().toLowerCase();
+              if (!quotas[plan]) continue;
+              const [pm, ph, pd] = [parseNum(r[iMin]), parseNum(r[iHour]), parseNum(r[iDay])];
+              need(pm === quotas[plan].per_minute && ph === quotas[plan].per_hour && pd === quotas[plan].per_day,
+                `instabox pricing.md: ${plan} start quota changed from ${quotas[plan].per_minute}/${quotas[plan].per_hour}/${quotas[plan].per_day} to ${pm}/${ph}/${pd}; update providers/instabox/provider.json by hand`);
+              const ex = usd(r[iExtra]);
+              if (ex !== undefined) extras.push(ex);
+            }
+            need(extras.length > 0 && extras.every((v) => sameNumber(v, prov.billing?.extra_start_usd ?? 0.05)),
+              `instabox pricing.md: extra start fee changed from $${prov.billing?.extra_start_usd} (${extras.join(', ') || 'none found'}); update providers/instabox/provider.json by hand`);
+            extraStartChecked = true;
+          }
+        }
+      }
+      need(vcpuHour !== undefined && memGiBHour !== undefined,
+        'instabox pricing.md: vCPU or Memory hourly unit price not found in Unit prices table');
+      need(extraStartChecked, 'instabox pricing.md: Sandbox starts table not found');
+
+      const offers = new Map();
+      for (const t of mdTables(ciMd)) {
+        const [head, ...rows] = t.rows;
+        if (!/^label$/i.test(head[0] ?? '') || !/^machine$/i.test(head[1] ?? '') || !/^price$/i.test(head[2] ?? '')) continue;
+        for (const [label, machine, priceCell] of rows) {
+          if (!/^instabox-[a-z0-9-]+$/.test(label)) continue;
+          let price;
+          if (/^machine rate$/i.test(priceCell)) {
+            const m = /(\d+)\s*vCPU,\s*(\d+)\s*GiB/i.exec(machine);
+            need(m, `instabox ci.md: could not parse vCPU/GiB for ${label} ("${machine}")`);
+            price = +(((+m[1] * vcpuHour + +m[2] * memGiBHour) / 60).toFixed(9));
+          } else {
+            const m = /^\$\s*([0-9]*\.?[0-9]+)\s*(?:a\s+minute|\/\s*min(?:ute)?)?$/i.exec(priceCell);
+            need(m, `instabox ci.md: could not parse price for ${label} ("${priceCell}")`);
+            price = Number(m[1]);
+          }
+          offers.set(label, { price, name: `${label} (${machine})` });
+        }
+      }
+      return offers;
+    },
+    keyFor: (r) => r.labels,
+  },
 };
 
 // Providers deliberately without a fetcher.

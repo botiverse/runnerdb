@@ -1,0 +1,18 @@
+{
+  "id": "macos-arm64-6",
+  "labels": [
+    "instabox-macos"
+  ],
+  "os": "macos",
+  "os_version": "macos-26",
+  "arch": "arm64",
+  "vcpu": 6,
+  "memory_gb": 8,
+  "disk_gb": 180,
+  "price_usd_per_minute": 0.04,
+  "public_repo_free": false,
+  "source_url": "https://instabox.sh/docs/account/pricing",
+  "specs_url": "https://instabox.sh/docs/use-cases/ci",
+  "verified_as_of": "2026-12-06",
+  "notes": "Private preview (enabled per workspace on request). Fresh macOS 26 Tahoe VM with Xcode 26.6/27.2 and pre-booted iOS simulators; 180 GiB disk (~94 GiB free). Billed by the second with no minimum and no 24-hour Mac lease; two instabox-macos jobs share one physical Mac. Each job counts as 1 sandbox start ($0.05 per extra start past plan quota)."
+}

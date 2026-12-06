@@ -21,12 +21,28 @@ type ApiRunner = {
   notes?: string
   as_of: string
 }
+type StartQuota = {
+  monthly_fee_usd?: number
+  credit_included_usd?: number
+  max_concurrent?: number
+  per_minute: number
+  per_hour: number
+  per_day: number
+  max_per_day?: number | null
+}
 type ApiProvider = {
   id: string
   name: string
   homepage: string
   pricing_url: string
-  billing: { unit: string; rounding: string; base_rate_usd?: number; notes?: string }
+  billing: {
+    unit: string
+    rounding: string
+    base_rate_usd?: number
+    extra_start_usd?: number
+    start_quotas?: Record<string, StartQuota>
+    notes?: string
+  }
   public_repo_policy: string
   free_tier?: { notes: string; minutes_per_month?: number }
   notes?: string

@@ -1,7 +1,7 @@
 import { toast } from 'sonner'
 import type { ReactNode } from 'react'
 import { CheckIcon } from 'lucide-react'
-import { BlacksmithIcon, CirrusIcon, DepotIcon, GitHubIcon, LinuxIcon, AppleIcon, WindowsIcon, NamespaceIcon, runsOnIconUrl, ubicloudIconUrl } from '@/components/icons'
+import { BlacksmithIcon, CirrusIcon, DepotIcon, GitHubIcon, InstaBoxIcon, LinuxIcon, AppleIcon, WindowsIcon, NamespaceIcon, runsOnIconUrl, ubicloudIconUrl } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import { OS_LABEL, formatPrice, maxPrice, type Runner, type Unit } from '@/lib/data'
 
@@ -15,6 +15,7 @@ const PROVIDER_ICON: Record<string, { className: string; icon: ReactNode }> = {
   github: { className: cn(NEUTRAL, 'text-[#181717] dark:text-white'), icon: <GitHubIcon className="size-[62%]" /> },
   blacksmith: { className: 'bg-[#F0FB29] ring-black/10 dark:ring-white/10', icon: <BlacksmithIcon className="size-full" /> },
   depot: { className: NEUTRAL, icon: <DepotIcon className="size-[58%]" /> },
+  instabox: { className: 'bg-[#000000] ring-black/10 dark:ring-white/15', icon: <InstaBoxIcon className="size-full" /> },
   namespace: { className: NEUTRAL, icon: <NamespaceIcon className="size-[78%]" /> },
   ubicloud: { className: 'bg-[#FF5C12] ring-black/10 dark:ring-white/10', icon: <img src={ubicloudIconUrl} alt="" className="size-full" /> },
   'runs-on': { className: 'bg-[#101010] ring-black/10 dark:ring-white/15', icon: <img src={runsOnIconUrl} alt="" className="size-full" /> },
