@@ -14,7 +14,8 @@
         "per_minute": 3,
         "per_hour": 50,
         "per_day": 100,
-        "max_per_day": 100
+        "max_per_day": 100,
+        "extra_starts": false
       },
       "pro": {
         "monthly_fee_usd": 20,

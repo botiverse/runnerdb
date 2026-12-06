@@ -45,7 +45,8 @@
               "per_minute": { "type": "integer", "minimum": 1, "description": "Included starts per rolling 60 seconds (hard rate limit when extra starts do not lift it)." },
               "per_hour": { "type": "integer", "minimum": 1, "description": "Included starts per rolling 60 minutes before extra_start_usd applies." },
               "per_day": { "type": "integer", "minimum": 1, "description": "Included starts per UTC day before extra_start_usd applies." },
-              "max_per_day": { "type": ["integer", "null"], "minimum": 1, "description": "Hard daily start ceiling even when paying for extra starts, or null if unlimited." }
+              "max_per_day": { "type": ["integer", "null"], "minimum": 1, "description": "Hard daily start ceiling even when paying for extra starts, or null if unlimited." },
+              "extra_starts": { "type": "boolean", "description": "Whether the plan can buy starts beyond per_hour and per_day at billing.extra_start_usd. Absent: it can (when the provider sets extra_start_usd). false: per_hour and per_day are hard limits on this plan." }
             }
           }
         },

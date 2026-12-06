@@ -195,6 +195,9 @@ for (const pEnt of listDir(PROVIDERS_DIR)) {
     if (provider.public_repo_policy === 'billed' && runner.public_repo_free) {
       fail(rFile, 'provider public_repo_policy is "billed" but runner says public_repo_free: true');
     }
+    for (const plan of runner.plans ?? []) {
+      if (!Object.hasOwn(provider.billing.start_quotas ?? {}, plan)) fail(rFile, `plans names "${plan}", which is not a plan of the provider's billing.start_quotas`);
+    }
     for (const label of runner.labels) {
       if (/\s/.test(label)) fail(rFile, `label "${label}" contains whitespace`);
       const owner = labelOwners.get(label);
