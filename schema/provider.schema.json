@@ -26,6 +26,29 @@
           "minimum": 0,
           "description": "For multiplier-based billing: USD per billing minute at multiplier 1. A runner's price_usd_per_minute must equal base_rate_usd x multiplier."
         },
+        "extra_start_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Fee in USD per job or machine start beyond a plan's included start quota, when applicable."
+        },
+        "start_quotas": {
+          "type": "object",
+          "description": "Per-plan start rate limits and included start quotas, keyed by plan ID (e.g. free, pro, builder, team).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["per_minute", "per_hour", "per_day"],
+            "properties": {
+              "monthly_fee_usd": { "type": "number", "minimum": 0, "description": "Monthly subscription fee in USD." },
+              "credit_included_usd": { "type": "number", "minimum": 0, "description": "Monthly usage credit in USD included with the plan." },
+              "max_concurrent": { "type": "integer", "minimum": 1, "description": "Maximum concurrent running jobs or machines on this plan." },
+              "per_minute": { "type": "integer", "minimum": 1, "description": "Included starts per rolling 60 seconds (hard rate limit when extra starts do not lift it)." },
+              "per_hour": { "type": "integer", "minimum": 1, "description": "Included starts per rolling 60 minutes before extra_start_usd applies." },
+              "per_day": { "type": "integer", "minimum": 1, "description": "Included starts per UTC day before extra_start_usd applies." },
+              "max_per_day": { "type": ["integer", "null"], "minimum": 1, "description": "Hard daily start ceiling even when paying for extra starts, or null if unlimited." }
+            }
+          }
+        },
         "notes": { "type": "string" }
       }
     },

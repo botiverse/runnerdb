@@ -1,0 +1,54 @@
+{
+  "name": "InstaBox",
+  "homepage": "https://instabox.sh",
+  "pricing_url": "https://instabox.sh/docs/account/pricing",
+  "billing": {
+    "unit": "second",
+    "rounding": "per_second",
+    "extra_start_usd": 0.05,
+    "start_quotas": {
+      "free": {
+        "monthly_fee_usd": 0,
+        "credit_included_usd": 0,
+        "max_concurrent": 1,
+        "per_minute": 3,
+        "per_hour": 50,
+        "per_day": 100,
+        "max_per_day": 100
+      },
+      "pro": {
+        "monthly_fee_usd": 20,
+        "credit_included_usd": 20,
+        "max_concurrent": 100,
+        "per_minute": 30,
+        "per_hour": 200,
+        "per_day": 500,
+        "max_per_day": 2500
+      },
+      "builder": {
+        "monthly_fee_usd": 100,
+        "credit_included_usd": 100,
+        "max_concurrent": 200,
+        "per_minute": 50,
+        "per_hour": 700,
+        "per_day": 2500,
+        "max_per_day": 12500
+      },
+      "team": {
+        "monthly_fee_usd": 500,
+        "credit_included_usd": 500,
+        "max_concurrent": 500,
+        "per_minute": 100,
+        "per_hour": 1200,
+        "per_day": 6000,
+        "max_per_day": 30000
+      }
+    },
+    "notes": "Runtime is metered by the second with no one-minute minimum (Linux: $0.004 per vCPU-hour + $0.00225 per GiB-hour from create to delete; macOS CI jobs: $0.04/min for instabox-macos and $0.08/min for instabox-macos-large, billed by the second with no 24-hour Mac lease). Each CI job counts as 1 sandbox start toward plan start quotas (Free: 3/min, 50/h, 100/day; Pro $20/mo: 30/min, 200/h, 500/day; Builder $100/mo: 50/min, 700/h, 2,500/day; Team $500/mo: 100/min, 1,200/h, 6,000/day; Enterprise: custom). Beyond the hourly or daily included starts, extra starts are blocked by default or, when enabled on paid plans, billed at $0.05 per start (per-minute start limits are hard caps; paid-plan start quotas are rolling out with advance email notice). Paid plan monthly fees are returned 100% as usage credits; storage beyond included plan disk (200 GiB Pro, 1 TiB Builder, 5 TiB Team) is $0.08/GiB-month ($0.00011/GiB-hour), snapshots are free, and egress beyond included plan quota (100 GiB-50 TiB/mo) is $0.02/GiB. Specs and limits: https://instabox.sh/docs/use-cases/ci and https://instabox.sh/docs/account/limits"
+  },
+  "public_repo_policy": "billed",
+  "free_tier": {
+    "notes": "Free plan ($0/month) runs instabox-medium only (1 concurrent machine, 20 GiB disk, 100 GiB/month egress, up to 3/min, 50/h and 100/day starts; extra starts not available). Paid plans return 100% of their monthly fee as usage credits (Pro $20, Builder $100, Team $500). Not applied in runnerdb prices."
+  },
+  "notes": "Linux CI jobs run Ubuntu 24.04 x86_64 in Firecracker microVMs (built from GitHub's ubuntu-24.04 runner image; root and Docker included, no loadable kernel modules or nested KVM). macOS CI jobs run macOS 26 Tahoe with Xcode 26.6/27.2 and pre-booted iOS simulators and are currently in private preview (enabled per workspace on request)."
+}

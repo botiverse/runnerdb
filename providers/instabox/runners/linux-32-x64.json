@@ -1,0 +1,19 @@
+{
+  "id": "linux-32-x64",
+  "labels": [
+    "instabox-2xlarge",
+    "instabox-2xlarge-snapshot-*"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 32,
+  "memory_gb": 64,
+  "disk_gb": 80,
+  "price_usd_per_minute": 0.004533333,
+  "public_repo_free": false,
+  "source_url": "https://instabox.sh/docs/account/pricing",
+  "specs_url": "https://instabox.sh/docs/use-cases/ci",
+  "verified_as_of": "2026-12-06",
+  "notes": "Team plan ($0.272/hour: 32 vCPU x $0.004/vCPU-h + 64 GiB x $0.00225/GiB-h, metered per second). 80 GiB system root disk (ci template, Ubuntu 24.04) plus a 20 GiB /data disk where $HOME sits (https://instabox.sh/docs/machines/templates#machine-specs). -snapshot-* labels boot from a user CI snapshot at the same compute rate. Each job counts as 1 sandbox start ($0.05 per extra start past plan quota)."
+}

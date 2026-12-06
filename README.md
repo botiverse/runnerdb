@@ -16,6 +16,7 @@ Every price has a `source_url` and a `verified_as_of` date, so you can see where
 | GitHub-hosted | `providers/github` | Linux x64/ARM, Windows, macOS standard + macOS large/xlarge |
 | Blacksmith | `providers/blacksmith` | Linux x64/ARM 2-32 vCPU, Windows 4-16 vCPU, macOS 6/12 vCPU |
 | Depot | `providers/depot` | Linux x64/ARM 2-64 vCPU, Windows 2-64 vCPU, macOS 8 vCPU |
+| InstaBox | `providers/instabox` | Linux x64 2-32 vCPU, macOS 6/12 vCPU (per-second billing; start quotas apply) |
 | Namespace | `providers/namespace` | Linux x64/ARM, Windows and macOS standard shapes (unit-minute billing) |
 | Ubicloud | `providers/ubicloud` | Linux x64 standard + premium and ARM, 2-30 vCPU |
 | WarpBuild | `providers/warpbuild` | Linux x64/ARM 2-32 vCPU, ARM on Apple Silicon, Windows 4-32 vCPU, macOS 6/12 vCPU |
@@ -52,6 +53,8 @@ site/                        # the web page: Vite + React + Tailwind, shadcn/ui 
 | `billing.unit` | yes | `minute`, `second` or `flat` (flat fee or license, not metered per minute: every runner has `flat_fee` and `price_usd_per_minute: 0`) |
 | `billing.rounding` | yes | `per_job_ceil` (each job rounded up to a whole unit), `per_second`, `none`, `unknown` |
 | `billing.base_rate_usd` | no | For multiplier-based billing: USD per billing minute at 1x. Every runner must then set `multiplier`, and `price_usd_per_minute` must equal `base_rate_usd × multiplier` (the build checks this). |
+| `billing.extra_start_usd` | no | Fee in USD per job or machine start beyond a plan's included start quota, when applicable. |
+| `billing.start_quotas` | no | Per-plan start rate limits and included start quotas (`{ <plan>: { per_minute, per_hour, per_day, max_per_day?, max_concurrent?, monthly_fee_usd?, credit_included_usd? } }`). |
 | `billing.notes` | no | Free text |
 | `public_repo_policy` | yes | `standard_runners_free`, `billed`, `not_applicable` |
 | `free_tier` | no | `{ notes, minutes_per_month? }`. Informational only; never applied to prices. |
