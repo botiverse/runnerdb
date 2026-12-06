@@ -415,8 +415,10 @@ const FETCHERS = {
         const r = JSON.parse(fs.readFileSync(path.join(PROVIDERS_DIR, 'instabox', 'runners', f), 'utf8'));
         for (const l of r.labels) runnerOf.set(l, r);
       }
-      // A Plans cell is a list of plan ids, or one of these texts, which
-      // name no plan: the runner then has no "plans" (every plan).
+      // A Plans cell is a list of plan ids, or one of these texts. A text
+      // names no plan, so nothing is derived from it: the runner's "plans"
+      // in the data stand as they are (the macOS labels say "Private
+      // preview", and Free runs instabox-medium only).
       const PLANS_TEXT = new Set(['private preview']);
       const offers = new Map();
       for (const t of mdTables(ciMd)) {
@@ -433,12 +435,12 @@ const FETCHERS = {
           const text = PLANS_TEXT.has(cell.toLowerCase());
           need(text || (named.length > 0 && named.every((n) => allPlans.includes(n))),
             `instabox ci.md: the Plans cell of ${label} ("${cell}") names neither plans of providers/instabox/provider.json nor a known text; check it by hand`);
-          if (r) {
+          if (r && !text) {
             // No "plans" on a runner is every plan.
-            const want = (text ? allPlans : named).slice().sort().join(', ');
+            const want = named.slice().sort().join(', ');
             const have = (r.plans ?? allPlans).slice().sort().join(', ');
             need(have === want,
-              `instabox ci.md: ${label} is offered on ${text ? cell : named.join(', ')}, the repo says ${have}; update "plans" in providers/instabox/runners/${r.id}.json by hand`);
+              `instabox ci.md: ${label} is offered on ${named.join(', ')}, the repo says ${have}; update "plans" in providers/instabox/runners/${r.id}.json by hand`);
           }
           let price;
           if (/^machine rate$/i.test(priceCell)) {
