@@ -18,6 +18,6 @@
   ],
   "source_url": "https://instabox.sh/docs/account/pricing",
   "specs_url": "https://instabox.sh/docs/use-cases/ci",
-  "verified_as_of": "2026-12-06",
+  "verified_as_of": "2026-12-12",
   "notes": "Private preview, enabled per workspace on request; paid plans only, as Free runs instabox-medium only. Whole Mac (12 vCPU, 16 GiB RAM, 360 GiB disk with ~270 GiB free) running macOS 26 Tahoe with Xcode 26.6/27.2 and pre-booted iOS simulators. Billed by the second with no minimum and no 24-hour Mac lease. Each job counts as 1 sandbox start ($0.05 per extra start past plan quota)."
 }
