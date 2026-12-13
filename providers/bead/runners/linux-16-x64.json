@@ -1,0 +1,17 @@
+{
+  "id": "linux-16-x64",
+  "labels": [
+    "bead-xlarge",
+    "bead-xlarge-snapshot-*"
+  ],
+  "os": "linux",
+  "arch": "x64",
+  "vcpu": 16,
+  "memory_gb": 32,
+  "disk_gb": 160,
+  "price_usd_per_minute": 0.024,
+  "public_repo_free": false,
+  "source_url": "https://bead.run/pricing",
+  "verified_as_of": "2026-12-13",
+  "notes": "bead's xlarge machine size; disk_gb is that size's usable disk (Machine sizes table on the same page). bead-xlarge-snapshot-<name> starts the job from a prepared snapshot at the same price."
+}

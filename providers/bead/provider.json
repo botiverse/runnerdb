@@ -1,0 +1,15 @@
+{
+  "name": "bead",
+  "homepage": "https://bead.run",
+  "pricing_url": "https://bead.run/pricing",
+  "billing": {
+    "unit": "second",
+    "rounding": "per_second",
+    "notes": "Runner time is $0.0015 per vCPU-minute with RAM and disk included, billed per second from when bead accepts the job's machine until the machine is deleted, with no minimum per job. Each job reserves credit for its full limit (6 h 15 min) when it starts; what the job doesn't use is released when it ends. Billing details: https://docs.bead.run/use-cases/ci-cd#price"
+  },
+  "public_repo_policy": "billed",
+  "free_tier": {
+    "notes": "Trial credit does not cover GitHub Actions runners."
+  },
+  "notes": "Each job runs on a fresh Linux x64 machine (bead's Debian base image with the GitHub Actions runner), deleted when the job ends. Steps run as UID 1000 with passwordless sudo; Docker and KVM are available. Pull request jobs from forks of public repositories do not run on bead. Labels: https://docs.bead.run/use-cases/ci-cd#labels"
+}
