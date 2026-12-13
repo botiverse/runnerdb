@@ -1,0 +1,17 @@
+{
+  "id": "linux-8-x64",
+  "labels": [
+    "bead-large",
+    "bead-large-snapshot-*"
+  ],
+  "os": "linux",
+  "arch": "x64",
+  "vcpu": 8,
+  "memory_gb": 16,
+  "disk_gb": 80,
+  "price_usd_per_minute": 0.012,
+  "public_repo_free": false,
+  "source_url": "https://bead.run/pricing",
+  "verified_as_of": "2026-12-13",
+  "notes": "bead's large machine size; disk_gb is that size's usable disk (Machine sizes table on the same page). bead-large-snapshot-<name> starts the job from a prepared snapshot at the same price."
+}

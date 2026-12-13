@@ -459,6 +459,25 @@ const FETCHERS = {
     },
     keyFor: (r) => r.labels,
   },
+
+  bead: {
+    sourceUrls: ['https://bead.run/pricing'],
+    // "GitHub Actions runners" table: runs-on label | Size | vCPU | RAM (GiB) | Price / min
+    async fetch() {
+      const offers = new Map();
+      for (const t of htmlTables(await get('https://bead.run/pricing'))) {
+        const [head, ...rows] = t.rows;
+        const iPrice = head.findIndex((c) => /price \/ min/i.test(c));
+        if (!/runs-on label/i.test(head[0] ?? '') || iPrice === -1) continue;
+        for (const r of rows) {
+          const price = usd(r[iPrice]);
+          if (price !== undefined) offers.set(r[0], { price, name: r[0] });
+        }
+      }
+      return offers;
+    },
+    keyFor: (r) => r.labels.filter((l) => !l.includes('*')),
+  },
 };
 
 // Providers deliberately without a fetcher.

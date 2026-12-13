@@ -1,0 +1,17 @@
+{
+  "id": "linux-2-x64",
+  "labels": [
+    "bead-small",
+    "bead-small-snapshot-*"
+  ],
+  "os": "linux",
+  "arch": "x64",
+  "vcpu": 2,
+  "memory_gb": 4,
+  "disk_gb": 40,
+  "price_usd_per_minute": 0.003,
+  "public_repo_free": false,
+  "source_url": "https://bead.run/pricing",
+  "verified_as_of": "2026-12-13",
+  "notes": "bead's small machine size; disk_gb is that size's usable disk (Machine sizes table on the same page). bead-small-snapshot-<name> starts the job from a prepared snapshot at the same price."
+}

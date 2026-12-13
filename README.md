@@ -17,6 +17,7 @@ Every price has a `source_url` and a `verified_as_of` date, so you can see where
 | Blacksmith | `providers/blacksmith` | Linux x64/ARM 2-32 vCPU, Windows 4-16 vCPU, macOS 6/12 vCPU |
 | Depot | `providers/depot` | Linux x64/ARM 2-64 vCPU, Windows 2-64 vCPU, macOS 8 vCPU |
 | InstaBox | `providers/instabox` | Linux x64 2-32 vCPU, macOS 6/12 vCPU (per-second billing; start quotas apply) |
+| bead | `providers/bead` | Linux x64 2-16 vCPU (per-second billing) |
 | Namespace | `providers/namespace` | Linux x64/ARM, Windows and macOS standard shapes (unit-minute billing) |
 | Ubicloud | `providers/ubicloud` | Linux x64 standard + premium and ARM, 2-30 vCPU |
 | WarpBuild | `providers/warpbuild` | Linux x64/ARM 2-32 vCPU, ARM on Apple Silicon, Windows 4-32 vCPU, macOS 6/12 vCPU |
