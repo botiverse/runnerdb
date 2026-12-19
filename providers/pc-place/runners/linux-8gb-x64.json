@@ -1,0 +1,18 @@
+{
+  "id": "linux-8gb-x64",
+  "labels": [
+    "pc-place-8gb"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 2,
+  "memory_gb": 8,
+  "disk_gb": 50,
+  "price_usd_per_minute": 0.0005,
+  "public_repo_free": false,
+  "source_url": "https://pc.place/guides/github-actions-runners",
+  "specs_url": "https://pc.place/docs/agents.md#github-actions-runners",
+  "verified_as_of": "2026-12-19",
+  "notes": "`runs-on: pc-place-8gb` (2 vCPU, 8 GB RAM, 50 GB disk; $0.0005/min). The labels self-hosted, linux and x64 may be listed too."
+}

@@ -355,6 +355,28 @@ const FETCHERS = {
     keyFor: (r) => r.id, // runner ids are <platform>-<suffix>, e.g. linux-x64-md, linux-x64-gpu-xl
   },
 
+  'pc-place': {
+    sourceUrls: ['https://pc.place/guides/github-actions-runners'],
+    // The guide has a Markdown copy at the same path + ".md": "Sizes and prices" table
+    // (runs-on | vCPU | RAM | Disk | Per minute | Per hour).
+    async fetch() {
+      const md = await get('https://pc.place/guides/github-actions-runners.md', { as: 'markdown' });
+      const offers = new Map();
+      for (const t of mdTables(md)) {
+        if (!/^sizes and prices$/i.test(t.heading)) continue;
+        const [head, ...rows] = t.rows;
+        const iPrice = head.findIndex((c) => /^per minute$/i.test(c));
+        if (iPrice === -1 || !/runs-on/i.test(head[0] ?? '')) continue;
+        for (const r of rows) {
+          const price = usd(r[iPrice]);
+          if (r[0] && price !== undefined) offers.set(r[0], { price, name: r[0] });
+        }
+      }
+      return offers;
+    },
+    keyFor: (r) => r.labels,
+  },
+
   instabox: {
     sourceUrls: ['https://instabox.sh/docs/account/pricing'],
     // InstaBox publishes Markdown versions of its pricing and CI docs:

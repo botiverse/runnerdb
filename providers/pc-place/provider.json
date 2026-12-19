@@ -1,0 +1,12 @@
+{
+  "name": "PC Place",
+  "homepage": "https://pc.place",
+  "pricing_url": "https://pc.place/guides/github-actions-runners",
+  "billing": {
+    "unit": "minute",
+    "rounding": "unknown",
+    "notes": "Billed by the minute at the size's rate while the job's virtual machine exists, to a PC Place account (\"Billed by the minute while the job's PC exists\"); how a partial minute is rounded is not stated. Account limits apply (6 PCs and 32 GB at once by default); more jobs wait their turn. Labels and specs: https://pc.place/docs/agents.md#github-actions-runners"
+  },
+  "public_repo_policy": "billed",
+  "notes": "Each job runs on a fresh Ubuntu 24.04 x86-64 virtual machine (own kernel, Docker with Buildx and Compose, passwordless sudo), registered as a GitHub just-in-time runner for one job in one repository and deleted when the job ends. Node.js 20/22/24, Python 3.12/3.13 and Go 1.24/1.25 are in the tool cache. Connected by installing the PC Place Runners GitHub App on chosen repositories."
+}

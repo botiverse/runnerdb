@@ -18,6 +18,7 @@ Every price has a `source_url` and a `verified_as_of` date, so you can see where
 | Depot | `providers/depot` | Linux x64/ARM 2-64 vCPU, Windows 2-64 vCPU, macOS 8 vCPU |
 | InstaBox | `providers/instabox` | Linux x64 2-32 vCPU, macOS 6/12 vCPU (per-second billing; start quotas apply) |
 | Namespace | `providers/namespace` | Linux x64/ARM, Windows and macOS standard shapes (unit-minute billing) |
+| PC Place | `providers/pc-place` | Linux x64 1-4 vCPU, 2-16 GB (a fresh VM per job) |
 | Ubicloud | `providers/ubicloud` | Linux x64 standard + premium and ARM, 2-30 vCPU |
 | WarpBuild | `providers/warpbuild` | Linux x64/ARM 2-32 vCPU, ARM on Apple Silicon, Windows 4-32 vCPU, macOS 6/12 vCPU |
 | RunsOn | `providers/runs-on` | Flex predefined Linux runners. $0 per minute: you pay AWS directly plus a flat annual license |
