@@ -1,0 +1,18 @@
+{
+  "id": "linux-4gb-x64",
+  "labels": [
+    "pc-place-4gb"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 2,
+  "memory_gb": 4,
+  "disk_gb": 30,
+  "price_usd_per_minute": 0.00027,
+  "public_repo_free": false,
+  "source_url": "https://pc.place/guides/github-actions-runners",
+  "specs_url": "https://pc.place/docs/agents.md#github-actions-runners",
+  "verified_as_of": "2026-12-19",
+  "notes": "`runs-on: pc-place-4gb` (2 vCPU, 4 GB RAM, 30 GB disk; $0.00027/min). The labels self-hosted, linux and x64 may be listed too."
+}
