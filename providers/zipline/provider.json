@@ -1,0 +1,16 @@
+{
+  "name": "Zipline",
+  "homepage": "https://zipline.fast",
+  "pricing_url": "https://zipline.fast/pricing",
+  "billing": {
+    "unit": "second",
+    "rounding": "per_second",
+    "notes": "$0.001 per vCPU-minute on every size, memory and disk included. Billed by the millisecond from when the job reaches its runner until it ends, with no minimum; runnerdb's enums stop at the second, so per_second is the closest. Queued time is not billed. Actions cache is free up to 500 GiB per organization, then $0.030 per GiB a month. Billing details: https://zipline.fast/docs/billing"
+  },
+  "public_repo_policy": "billed",
+  "free_tier": {
+    "minutes_per_month": 6000,
+    "notes": "12,000 vCPU-minutes free every month on any size, equivalent to 6,000 minutes of the 2 vCPU runner. Not applied in runnerdb prices."
+  },
+  "notes": "Linux x64 only (no ARM, Windows, macOS or GPU). Each job runs in a new VM, deleted when the job ends. Ubuntu 24.04 by default; -ubuntu-2604 labels run Ubuntu 26.04 at the same price. Labels: https://zipline.fast/docs/sizes"
+}

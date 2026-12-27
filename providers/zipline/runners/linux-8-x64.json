@@ -1,0 +1,18 @@
+{
+  "id": "linux-8-x64",
+  "labels": [
+    "zipline-8vcpu",
+    "zipline-8vcpu-ubuntu-2404",
+    "zipline-8vcpu-ubuntu-2604"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 8,
+  "memory_gb": 32,
+  "disk_gb": 160,
+  "price_usd_per_minute": 0.008,
+  "public_repo_free": false,
+  "source_url": "https://zipline.fast/pricing",
+  "verified_as_of": "2026-12-27"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "linux-4-x64",
+  "labels": [
+    "zipline-4vcpu",
+    "zipline-4vcpu-ubuntu-2404",
+    "zipline-4vcpu-ubuntu-2604"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 4,
+  "memory_gb": 16,
+  "disk_gb": 80,
+  "price_usd_per_minute": 0.004,
+  "public_repo_free": false,
+  "source_url": "https://zipline.fast/pricing",
+  "verified_as_of": "2026-12-27"
+}

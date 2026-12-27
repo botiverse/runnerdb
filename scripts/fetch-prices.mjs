@@ -459,6 +459,27 @@ const FETCHERS = {
     },
     keyFor: (r) => r.labels,
   },
+
+  zipline: {
+    sourceUrls: ['https://zipline.fast/pricing'],
+    // Zipline publishes its pricing page as markdown at /pricing/index.md.
+    // Size table: runs-on | vCPU | Memory | Disk | Zipline | GitHub-hosted | Difference
+    async fetch() {
+      const md = await get('https://zipline.fast/pricing/index.md', { as: 'markdown' });
+      const offers = new Map();
+      for (const t of mdTables(md)) {
+        const [head, ...rows] = t.rows;
+        const iPrice = head.findIndex((c) => /^zipline$/i.test(c));
+        if (!/^runs-on$/i.test(head[0] ?? '') || iPrice === -1) continue;
+        for (const r of rows) {
+          const price = usd(r[iPrice]);
+          if (price !== undefined) offers.set(r[0], { price, name: `${r[0]} (${r[1]} vCPU, ${r[2]})` });
+        }
+      }
+      return offers;
+    },
+    keyFor: (r) => r.labels,
+  },
 };
 
 // Providers deliberately without a fetcher.
