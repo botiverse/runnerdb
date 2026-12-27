@@ -20,6 +20,7 @@ Every price has a `source_url` and a `verified_as_of` date, so you can see where
 | Namespace | `providers/namespace` | Linux x64/ARM, Windows and macOS standard shapes (unit-minute billing) |
 | Ubicloud | `providers/ubicloud` | Linux x64 standard + premium and ARM, 2-30 vCPU |
 | WarpBuild | `providers/warpbuild` | Linux x64/ARM 2-32 vCPU, ARM on Apple Silicon, Windows 4-32 vCPU, macOS 6/12 vCPU |
+| Zipline | `providers/zipline` | Linux x64 2-64 vCPU (billed by the millisecond) |
 | RunsOn | `providers/runs-on` | Flex predefined Linux runners. $0 per minute: you pay AWS directly plus a flat annual license |
 | Cirrus Runners | `providers/cirrus-runners` | macOS, Linux x64/ARM, Linux GPU. $0 per minute: flat $150/month per concurrency unit |
 

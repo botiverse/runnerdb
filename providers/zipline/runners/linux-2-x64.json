@@ -1,0 +1,20 @@
+{
+  "id": "linux-2-x64",
+  "labels": [
+    "zipline",
+    "zipline-2vcpu",
+    "zipline-2vcpu-ubuntu-2404",
+    "zipline-2vcpu-ubuntu-2604"
+  ],
+  "os": "linux",
+  "os_version": "ubuntu-24.04",
+  "arch": "x64",
+  "vcpu": 2,
+  "memory_gb": 8,
+  "disk_gb": 80,
+  "price_usd_per_minute": 0.002,
+  "public_repo_free": false,
+  "source_url": "https://zipline.fast/pricing",
+  "verified_as_of": "2026-12-27",
+  "notes": "The plain zipline label is this size."
+}
